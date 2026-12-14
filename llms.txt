@@ -1,0 +1,32 @@
+# A Bloody Simple Markdown Viewer
+
+> A native Markdown viewer for macOS 15 or later. No web view, no JavaScript, no helper processes. It highlights the lines another program (such as a coding agent) changed, one colour per save, and ships a command line tool, mdv, for agents.
+
+- Source and full README: https://github.com/salam/bloody-simple-markdown-viewer
+- Licence: MIT
+
+## For agents
+
+`mdv` exposes the viewer's engine on the command line. Every command takes `--json`. Exit codes: 0 done, 1 could not, 2 nothing matched, 3 bad usage.
+
+```bash
+mdv outline notes.md                    # headings, with line numbers
+mdv tasks notes.md --state open --json  # what is still open
+mdv check notes.md "Quick Look"         # tick the box whose text matches
+mdv search notes.md "TODO|FIXME" --regex
+mdv text notes.md                       # the document as a human would read it
+mdv pdf notes.md -o notes.pdf
+mdv png notes.md -o notes.png --dark
+```
+
+Task states: `[x]`, `[OK]`, `[DONE]` mean done; `[~]`, `[WIP]`, `[in progress]` mean started; `[ ]` is open.
+
+## Install
+
+```bash
+brew install xcodegen
+git clone https://github.com/salam/bloody-simple-markdown-viewer.git
+cd bloody-simple-markdown-viewer
+make install       # builds Release and installs to /Applications
+make install-cli   # optional: installs mdv
+```
